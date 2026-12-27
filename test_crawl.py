@@ -13,30 +13,30 @@ from crawl import (
 class TestCrawl(unittest.TestCase):
     def test_normalize_url(self):
         # test url finish with path
-        input_url = "https://www.boot.dev/blog/path"
+        input_url = "https://www.example.com/blog/path"
         actual = normalize_url(input_url)
-        expected = "www.boot.dev/blog/path"
+        expected = "www.example.com/blog/path"
         self.assertEqual(actual, expected)
 
     def test_normalize_url_trailing_slash(self):
         # test url finish with a '/'
-        input_url = "https://www.boot.dev/blog/path/"
+        input_url = "https://www.example.com/blog/path/"
         actual = normalize_url(input_url)
-        expected = "www.boot.dev/blog/path"
+        expected = "www.example.com/blog/path"
         self.assertEqual(actual, expected)
 
     def test_normalize_url_http(self):
         # test http url
-        input_url = "http://www.boot.dev/blog/path"
+        input_url = "http://www.example.com/blog/path"
         actual = normalize_url(input_url)
-        expected = "www.boot.dev/blog/path"
+        expected = "www.example.com/blog/path"
         self.assertEqual(actual, expected)
 
     def test_normalize_url_http_trailing_slash(self):
         # test http url finish with a '/'
-        input_url = "http://www.boot.dev/blog/path/"
+        input_url = "http://www.example.com/blog/path/"
         actual = normalize_url(input_url)
-        expected = "www.boot.dev/blog/path"
+        expected = "www.example.com/blog/path"
         self.assertEqual(actual, expected)
 
 
@@ -82,55 +82,55 @@ class TestCrawl(unittest.TestCase):
         self.assertEqual(actual, expected)
 
     def test_get_urls_from_html_absolute(self) -> None:
-            input_url = "https://crawler-test.com"
-            input_body = '<html><body><a href="https://crawler-test.com"><span>Boot.dev</span></a></body></html>'
+            input_url = "https://example.com"
+            input_body = '<html><body><a href="https://example.com"><span>Example</span></a></body></html>'
             actual = get_urls_from_html(input_body, input_url)
-            expected = ["https://crawler-test.com"]
+            expected = ["https://example.com"]
             self.assertEqual(actual, expected)
 
     def test_get_urls_from_html_relative(self) -> None:
-            input_url = "https://crawler-test.com"
+            input_url = "https://example.com"
             input_body = (
-                '<html><body><a href="/path/one"><span>Boot.dev</span></a></body></html>'
+                '<html><body><a href="/path/one"><span>Example</span></a></body></html>'
             )
             actual = get_urls_from_html(input_body, input_url)
-            expected = ["https://crawler-test.com/path/one"]
+            expected = ["https://example.com/path/one"]
             self.assertEqual(actual, expected)
 
     def test_get_urls_from_html_both(self) -> None:
-            input_url = "https://crawler-test.com"
-            input_body = '<html><body><a href="/path/one"><span>Boot.dev</span></a><a href="https://other.com/path/one"><span>Boot.dev</span></a></body></html>'
+            input_url = "https://example.com"
+            input_body = '<html><body><a href="/path/one"><span>Example</span></a><a href="https://other.com/path/one"><span>Example</span></a></body></html>'
             actual = get_urls_from_html(input_body, input_url)
-            expected = ["https://crawler-test.com/path/one", "https://other.com/path/one"]
+            expected = ["https://example.com/path/one", "https://other.com/path/one"]
             self.assertEqual(actual, expected)
 
     def test_get_images_from_html_absolute(self) -> None:
-            input_url = "https://crawler-test.com"
-            input_body = '<html><body><img src="https://crawler-test.com/logo.png" alt="Logo"></body></html>'
+            input_url = "https://example.com"
+            input_body = '<html><body><img src="https://example.com/logo.png" alt="Logo"></body></html>'
             actual = get_images_from_html(input_body, input_url)
-            expected = ["https://crawler-test.com/logo.png"]
+            expected = ["https://example.com/logo.png"]
             self.assertEqual(actual, expected)
 
     def test_get_images_from_html_relative(self) -> None:
-            input_url = "https://crawler-test.com"
+            input_url = "https://example.com"
             input_body = '<html><body><img src="/logo.png" alt="Logo"></body></html>'
             actual = get_images_from_html(input_body, input_url)
-            expected = ["https://crawler-test.com/logo.png"]
+            expected = ["https://example.com/logo.png"]
             self.assertEqual(actual, expected)
 
     def test_get_images_from_html_multiple(self) -> None:
-            input_url = "https://crawler-test.com"
-            input_body = '<html><body><img src="/logo.png" alt="Logo"><img src="https://cdn.boot.dev/banner.jpg"></body></html>'
+            input_url = "https://example.com"
+            input_body = '<html><body><img src="/logo.png" alt="Logo"><img src="https://cdn.example.com/banner.jpg"></body></html>'
             actual = get_images_from_html(input_body, input_url)
             expected = [
-                "https://crawler-test.com/logo.png",
-                "https://cdn.boot.dev/banner.jpg",
+                "https://example.com/logo.png",
+                "https://cdn.example.com/banner.jpg",
             ]
             self.assertEqual(actual, expected)
 
 
     def test_extract_page_data_basic(self):
-        input_url = "https://crawler-test.com"
+        input_url = "https://example.com"
         input_body = """<html><body>
             <h1>Test Title</h1>
             <p>This is the first paragraph.</p>
@@ -139,15 +139,15 @@ class TestCrawl(unittest.TestCase):
         </body></html>"""
         actual = extract_page_data(input_body, input_url)
         expected = {
-            "url": "https://crawler-test.com",
+            "url": "https://example.com",
             "heading": "Test Title",
             "first_paragraph": "This is the first paragraph.",
-            "outgoing_links": ["https://crawler-test.com/link1"],
-            "image_urls": ["https://crawler-test.com/image1.jpg"],
+            "outgoing_links": ["https://example.com/link1"],
+            "image_urls": ["https://example.com/image1.jpg"],
         }
         self.assertEqual(actual, expected)
     def test_extract_page_data_no_heading(self):
-        input_url = "https://crawler-test.com"
+        input_url = "https://example.com"
         input_body = """<html><body>
             <p>This is the first paragraph.</p>
             <a href="/link1">Link 1</a>
@@ -155,16 +155,16 @@ class TestCrawl(unittest.TestCase):
         </body></html>"""
         actual = extract_page_data(input_body, input_url)
         expected = {
-            "url": "https://crawler-test.com",
+            "url": "https://example.com",
             "heading": "",
             "first_paragraph": "This is the first paragraph.",
-            "outgoing_links": ["https://crawler-test.com/link1"],
-            "image_urls": ["https://crawler-test.com/image1.jpg"],
+            "outgoing_links": ["https://example.com/link1"],
+            "image_urls": ["https://example.com/image1.jpg"],
         }
         self.assertEqual(actual, expected)
 
     def test_extract_page_data_no_paragraph(self):
-        input_url = "https://crawler-test.com"
+        input_url = "https://example.com"
         input_body = """<html><body>
             <h1>Test Title</h1>
             <a href="/link1">Link 1</a>
@@ -172,42 +172,42 @@ class TestCrawl(unittest.TestCase):
         </body></html>"""
         actual = extract_page_data(input_body, input_url)
         expected = {
-            "url": "https://crawler-test.com",
+            "url": "https://example.com",
             "heading": "Test Title",
             "first_paragraph": "",
-            "outgoing_links": ["https://crawler-test.com/link1"],
-            "image_urls": ["https://crawler-test.com/image1.jpg"],
+            "outgoing_links": ["https://example.com/link1"],
+            "image_urls": ["https://example.com/image1.jpg"],
         }
         self.assertEqual(actual, expected)
 
     def test_extract_page_data_multiple_links_and_images(self):
-        input_url = "https://crawler-test.com"
+        input_url = "https://example.com"
         input_body = """<html><body>
             <h1>Test Title</h1>
             <p>First paragraph.</p>
             <a href="/link1">Link 1</a>
             <a href="https://other.com/link2">Link 2</a>
             <img src="/image1.jpg" alt="Image 1">
-            <img src="https://cdn.boot.dev/image2.png">
+            <img src="https://cdn.example.com/image2.png">
         </body></html>"""
         actual = extract_page_data(input_body, input_url)
         expected = {
-            "url": "https://crawler-test.com",
+            "url": "https://example.com",
             "heading": "Test Title",
             "first_paragraph": "First paragraph.",
             "outgoing_links": [
-                "https://crawler-test.com/link1",
+                "https://example.com/link1",
                 "https://other.com/link2",
             ],
             "image_urls": [
-                "https://crawler-test.com/image1.jpg",
-                "https://cdn.boot.dev/image2.png",
+                "https://example.com/image1.jpg",
+                "https://cdn.example.com/image2.png",
             ],
         }
         self.assertEqual(actual, expected)
 
     def test_extract_page_data_multiple_paragraphs(self):
-        input_url = "https://crawler-test.com"
+        input_url = "https://example.com"
         input_body = """<html><body>
             <h1>Test Title</h1>
             <p>First paragraph here.</p>
@@ -215,7 +215,7 @@ class TestCrawl(unittest.TestCase):
         </body></html>"""
         actual = extract_page_data(input_body, input_url)
         expected = {
-            "url": "https://crawler-test.com",
+            "url": "https://example.com",
             "heading": "Test Title",
             "first_paragraph": "First paragraph here.",
             "outgoing_links": [],
